@@ -10,21 +10,21 @@ Bounty page: https://make.fun/bounty/u-hamsyh-one-star-earth-an-alien-s-verdict-
 
 ## The review
 
-> At check-in your planet's concierge bared all his teeth and pumped my hand twice; I bared mine back and was quietly removed from breakfast. One star; the greeting appears to be one-way.
+> Their moving staircase carries standing guests upward, yet every local walks up it anyway, overtaking the luggage. One star; I stood as designed and arrived last.
 
-185 characters / 185 UTF-8 bytes, two sentences, no trailing newline. The alien visitor reads the human greeting literally — teeth shown, hand pumped — returns it in kind, and is quietly removed from breakfast for his manners.
+162 characters / 162 UTF-8 bytes, two sentences, no trailing newline. The alien visitor uses the moving staircase as designed — standing while it carries him upward — and is overtaken by every local, and by their luggage, for his obedience.
 
 ## Why this text
 
 Against the judge's published brief, most important first:
 
-1. **Alien tourist's point of view.** "Your planet's concierge" puts the speaker off-world in the first three words, and only a visitor would answer a smile-and-handshake by baring his own teeth back.
-2. **Fresh eyes on a custom.** The greeting ritual is reframed as a teeth display plus a hand pump — a custom observed, not generic grumbling. In 1,979 sampled field texts the crowded ground is hotel billing (47%), bottled water and oceans (31%), traffic (21%) and gravity (11%); teeth appear in 4 texts and a handshake in 4.
-3. **One specific, vivid grievance.** A logged traveller's incident with concrete anchors: at check-in, pumped twice, quietly removed from breakfast. The consequence is the complaint.
-4. **Deadpan understatement.** No exclamation, no stacked insults: "quietly removed" and the hedged verdict "appears to be one-way" let the snub convict itself.
-5. **Two sentences, publishable verdict.** The text closes on "One star; the greeting appears to be one-way." — a line a review site would print as written.
+1. **Alien tourist's point of view.** "Their moving staircase" puts the speaker off-world in the first word, and only a visitor would treat standing still on an escalator as correct behaviour worth logging.
+2. **Fresh eyes on transport.** The escalator is reframed by its design intent — a staircase that carries standing guests — against a custom that defeats it. In the sampled latest-per-entrant field the crowded ground is oceans and bottled water, hotel billing, queues, traffic and gravity; birthday-cake ceremonies, moved clocks, leashed wolves and snooze buttons are also taken. The words escalator, staircase and overtaking appear in none of the sampled texts.
+3. **One specific, vivid grievance.** A logged traveller's incident with a consequence that follows from the behaviour: he stood as designed and arrived last, overtaken even by luggage. The disadvantage is the complaint.
+4. **Deadpan understatement.** No exclamation, no stacked insults: "overtaking the luggage" and the flat "arrived last" let the system convict itself.
+5. **Two sentences, publishable verdict.** The text closes on "One star; I stood as designed and arrived last." — a line a review site would print as written. At 162 bytes it sits below the field median, a small tie-break edge.
 
-This revision replaces the round-1 entry ("Locals carry a small metal tooth to enter their own rooms and lose it constantly; locked out after midnight, I paid reception to break into mine. One star: would not trust them with a spare key."). That text's alien voice was thin enough to pass as a human guest, its "paid reception to break into mine" strained belief, and its key pun sat in the field's most crowded hotel ground. The new text is shorter (185 vs 194 bytes), unmistakably alien, and built on a custom the field barely touches.
+This revision replaces the round-2 entry ("At check-in your planet's concierge bared all his teeth and pumped my hand twice; I bared mine back and was quietly removed from breakfast. One star; the greeting appears to be one-way.", ranked 72 of 2,262). That text kept a strong alien voice, but its consequence — removal from breakfast — was arbitrary, its verdict hedged ("appears to be"), and it carried no concrete anchor of the kind the round-2 neighbours at ranks 67–77 use (195 lobbies, 78 percent nitrogen, seat 14B, a hand accused by self-checkout). The new text keeps the off-world voice, moves to untouched transport ground, makes the consequence follow logically from correct behaviour, and closes on a firm verdict. It is also shorter (162 vs 185 bytes).
 
 ## Run it
 

@@ -1,114 +1,70 @@
-// One-Star Earth: An Alien's Verdict
-// Writes the entry text to /output/entry.txt (grader path), falling back to
-// ./output/entry.txt when /output is not available (local runs).
-// Written without type annotations so `node --check main.ts` passes as-is.
+// One-Star Earth: An Alien's Verdict — revision entry.
+// Writes a two-sentence one-star review of Earth, filed by a disappointed
+// alien tourist, to /output/entry.txt. Node standard library only;
+// deterministic: no network, no clock, no randomness.
 
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 
-const REVIEW =
-  "Locals carry a small metal tooth to enter their own rooms and lose it constantly; locked out after midnight, I paid reception to break into mine. One star: would not trust them with a spare key.";
+const ENTRY =
+  "At check-in your planet's concierge bared all his teeth and pumped my hand twice; I bared mine back and was quietly removed from breakfast. One star; the greeting appears to be one-way.";
 
-// Gate guard: the sealed scorer accepts only UTF-8 text of 1 to 250
-// characters that is not only white space, and the brief allows at most
-// two sentences. Fail loudly before writing if the text ever drifts.
-function assertGate(text) {
+function countSentences(text: string): number {
+  const matches = text.match(/[.!?]+(?=\s|$)/g);
+  return matches ? matches.length : 0;
+}
+
+function validate(text: string): void {
   const chars = [...text].length;
   if (chars < 1 || chars > 250) {
-    throw new Error(`gate: text is ${chars} characters, must be 1..250`);
+    throw new Error(`gate: entry must be 1-250 characters, got ${chars}`);
   }
   if (text.trim().length === 0) {
-    throw new Error("gate: text is only white space");
+    throw new Error("gate: entry must not be only white space");
   }
-  const sentences = text.match(/[.!?]+(?=\s|$)/g) ?? [];
-  if (sentences.length < 1 || sentences.length > 2) {
-    throw new Error(`gate: text has ${sentences.length} sentences, must be 1..2`);
+  const sentences = countSentences(text);
+  if (sentences < 1 || sentences > 2) {
+    throw new Error(`judge discipline: entry must be at most two sentences, got ${sentences}`);
   }
   if (text.includes("!")) {
-    throw new Error("gate: exclamation marks read as shouting; keep it deadpan");
+    throw new Error("judge discipline: deadpan delivery, no exclamation marks");
   }
-}
-
-// Originality guard: field study of the live entries (1,209 public texts
-// and 1,226 titles read on 2026-12-03) showed these angles crowded:
-// complimentary/brochure hotel framing, queues, gravity, traffic in metal
-// boxes, checkout-as-lifespan, minibar billing, weather, undrinkable
-// oceans, applause on landing, demagnetising key cards, and locals who
-// power down at night. The lockout grievance above was the fresh angle:
-// "locked out", "metal tooth", "break into" and "spare key" each scored
-// zero hits across every public text and title. Refuse to write if the
-// review ever drifts into a crowded angle.
-const CROWDED_ANGLES = [
-  "complimentary",
-  "brochure",
-  "queue",
-  "gravity",
-  "traffic",
-  "checkout",
-  "minibar",
-  "honk",
-  "metal box",
-  "metal tube",
-  "promised",
-  "advertised",
-  "sunrise",
-  "powers down",
-  "power down",
-  "wi-fi",
-  "wifi",
-  "charged",
-  "weather",
-  "undrinkable",
-  "applaud",
-  "clap",
-  "key card",
-  "keycard",
-  "demagnet",
-  "wake-up",
-  "wake up",
-];
-
-function assertOriginal(text) {
+  if (!text.includes("One star")) {
+    throw new Error("judge discipline: entry must close on a one-star verdict");
+  }
+  for (const ch of text) {
+    if (ch.codePointAt(0)! > 127) {
+      throw new Error("entry must stay plain ASCII so characters equal bytes");
+    }
+  }
+  // Originality guard: templates saturated in the blind-round field
+  // (1,979 entry texts sampled 2026-12-03) and the superseded round-1
+  // text must not creep back into this revision.
+  const saturated = [
+    "complimentary gravity",
+    "breathable air",
+    "bottled water",
+    "metal box",
+    "would not return",
+    "would not orbit",
+    "would not ride again",
+    "small metal tooth",
+    "spare key",
+  ];
   const lower = text.toLowerCase();
-  for (const angle of CROWDED_ANGLES) {
-    if (lower.includes(angle)) {
-      throw new Error(`originality: crowded angle "${angle}" must not appear`);
-    }
-  }
-  const markers = ["locked out", "metal tooth", "break into", "spare key"];
-  for (const marker of markers) {
-    if (!lower.includes(marker)) {
-      throw new Error(`originality: lockout marker "${marker}" missing`);
+  for (const phrase of saturated) {
+    if (lower.includes(phrase)) {
+      throw new Error(`originality guard: saturated template present: ${phrase}`);
     }
   }
 }
 
-function candidatePaths() {
-  const fromEnv = process.env.ENTRY_OUTPUT;
-  const paths = [];
-  if (fromEnv && fromEnv.trim().length > 0) paths.push(fromEnv);
-  paths.push("/output/entry.txt");
-  paths.push(join(process.cwd(), "output", "entry.txt"));
-  return paths;
-}
+validate(ENTRY);
 
-function writeEntry(text) {
-  const errors = [];
-  for (const target of candidatePaths()) {
-    try {
-      mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, text, "utf8");
-      return target;
-    } catch (err) {
-      errors.push(`${target}: ${err instanceof Error ? err.message : String(err)}`);
-    }
-  }
-  throw new Error(`could not write entry.txt anywhere:\n${errors.join("\n")}`);
-}
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(outDir, { recursive: true });
+const outPath = join(outDir, "entry.txt");
+writeFileSync(outPath, ENTRY, "utf8");
 
-assertGate(REVIEW);
-assertOriginal(REVIEW);
-const writtenTo = writeEntry(REVIEW);
-const charCount = [...REVIEW].length;
-const byteCount = Buffer.byteLength(REVIEW, "utf8");
-console.log(`wrote ${writtenTo} (${charCount} chars, ${byteCount} bytes)`);
+const bytes = Buffer.byteLength(ENTRY, "utf8");
+console.log(`wrote ${outPath}: ${[...ENTRY].length} characters, ${bytes} bytes, ${countSentences(ENTRY)} sentences`);
